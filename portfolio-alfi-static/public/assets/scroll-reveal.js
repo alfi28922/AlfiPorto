@@ -6,13 +6,17 @@
  if (matchMedia('(pointer: coarse)').matches && 'IntersectionObserver' in window) {
   html.classList.remove('scroll-reveal-ready');
   const seen = new WeakSet();
-  const reveal = element => element.classList.add('visible','ae-visible');
+  const reveal = element => {
+   element.classList.add('visible','ae-visible');
+   if (element.matches('#experience > .section-heading, #experience > .filters'))
+    element.classList.add('experience-wipe');
+  };
   const observer = new IntersectionObserver(entries => {
    for (const entry of entries) if (entry.isIntersecting) {
     reveal(entry.target);
     observer.unobserve(entry.target);
    }
-  }, {rootMargin:'48px 0px'});
+  }, {threshold:0.12});
   function register(container) {
    const elements = container.matches?.(selector) ? [container, ...container.querySelectorAll(selector)] : container.querySelectorAll(selector);
    for (const element of elements) {

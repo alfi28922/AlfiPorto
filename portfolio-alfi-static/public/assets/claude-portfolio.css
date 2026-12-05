@@ -910,3 +910,22 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
     backdrop-filter: none;
   }
 }
+
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  #experience > .experience-wipe { position: relative; }
+  #experience > .experience-wipe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: #ddcfbe;
+    transform: scaleX(0);
+    transform-origin: right center;
+    animation: experience-touch-wipe .72s cubic-bezier(.22,1,.36,1) backwards;
+  }
+}
+@keyframes experience-touch-wipe {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
