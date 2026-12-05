@@ -1,0 +1,912 @@
+:root.claude-type {
+  --paper: #e1e1dc;
+  --paper-bright: #fffcf5;
+  --reel-ink: #121213;
+  --sage: #c7d9ce;
+  --accent: #719888;
+  --blue: #3538ee;
+  --lime: #d1df58;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --reel-ease: cubic-bezier(.19,1,.28,1);
+  color-scheme: light;
+}
+
+.claude-type,
+.claude-type body.anime-theme {
+  --ink: var(--reel-ink);
+  --muted: #62574d;
+  --line: #12121333;
+  --bg: var(--paper);
+  --panel: var(--paper-bright);
+  --card: var(--paper-bright);
+  --ae-paper: var(--paper);
+  --ae-ink: var(--reel-ink);
+  --ae-orange: var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.claude-type .scroll-progress { background: var(--accent); }
+.claude-type :is(button,a,input,[tabindex]):focus-visible {
+  outline-color: var(--blue);
+}
+.claude-type ::selection { color: var(--ink); background: var(--lime); }
+
+.claude-type .anime-theme .cv-shell {
+  gap: clamp(12px, 1.7vw, 25px);
+}
+.claude-type .anime-theme :is(.cv-identity-island,.cv-social-island) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 16px;
+}
+.claude-type .anime-theme :is(.cv-nav-island,.cv-profile-island,.cv-social-island a) {
+  color: var(--ink);
+  background: var(--paper-bright);
+  border-radius: 12px;
+  border-color: transparent;
+  box-shadow: none;
+}
+.claude-type .anime-theme :is(.cv-nav-island,.cv-profile-island,.cv-social-island) a:hover {
+  color: var(--ink);
+  background: var(--lime);
+}
+.claude-type .anime-theme .cv-mark .ma-geometric-logo { color: var(--ink); }
+.claude-type .ma-letter-a,
+.claude-type .pf-notch-logo path:last-child { fill: var(--accent); }
+
+.claude-type .anime-theme .cv-panel {
+  isolation: isolate;
+  color: var(--ink);
+}
+.claude-type .anime-theme .cv-panel-skin {
+  background: var(--paper);
+  border: 1px solid #12121380;
+  border-radius: 15px;
+  box-shadow: none;
+  color: var(--ink);
+}
+.claude-type .anime-theme .cv-panel-skin > span { display: none; }
+.claude-type .anime-theme .cv-panel-skin::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  width: auto;
+  height: auto;
+  border-radius: 2px;
+  pointer-events: none;
+  background:
+    conic-gradient(from 90deg at 1px 1px, transparent 90deg, currentColor 0) top left,
+    conic-gradient(from 180deg at calc(100% - 1px) 1px, transparent 90deg, currentColor 0) top right,
+    conic-gradient(from 0deg at 1px calc(100% - 1px), transparent 90deg, currentColor 0) bottom left,
+    conic-gradient(from 270deg at calc(100% - 1px) calc(100% - 1px), transparent 90deg, currentColor 0) bottom right;
+  background-size: 15px 15px;
+  background-repeat: no-repeat;
+  opacity: .62;
+}
+
+.claude-type .anime-theme .cv-topnav {
+  border-color: var(--line);
+  border-radius: 0 0 10px 10px;
+  background: var(--paper);
+  box-shadow: none;
+}
+.claude-type .anime-theme .cv-panel :is(.cv-greeting,.cv-topnav a,.language-switch a,.cv-role-window,.cv-bio p,.cv-bio span,.cv-scroll-label) {
+  color: var(--ink);
+}
+.claude-type .anime-theme .cv-identity h1 { color: var(--ink); }
+.claude-type .anime-theme .cv-identity h1 > span {
+  color: var(--ink);
+  font-size: clamp(28px, 4.8vw, 74px);
+  line-height: 1.03;
+}
+.claude-type .anime-theme .cv-identity h1 > strong {
+  color: var(--ink);
+  letter-spacing: -.048em !important;
+  font-size: clamp(80px, 13vw, 182px) !important;
+}
+.claude-type .anime-theme .cv-identity h1 i { color: var(--paper); }
+.claude-type .anime-theme .cv-bio { text-wrap: pretty; }
+.claude-type .anime-theme .cv-bio p { font-size: clamp(14px, 1.18vw, 17px); }
+.claude-type .anime-theme .cv-role-dots button { background: transparent; }
+.claude-type .anime-theme .cv-role-dots button::before { background: #12121360; }
+.claude-type .anime-theme .cv-role-dots button.is-current::before { background: var(--ink); }
+.claude-type .anime-theme :is(.cv-work-counter,.cv-status,.cv-scroll) {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.claude-type .anime-theme .cv-work-counter :is(strong,span,small,time) { color: var(--ink); }
+.claude-type .anime-theme .cv-featured {
+  border: 4px solid var(--paper);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px #1212132b;
+}
+.claude-type .anime-theme .cv-status .status-dot {
+  background: var(--lime);
+  box-shadow: 0 0 0 1px #12121360;
+}
+.claude-type .reel-replay {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--ink);
+  transition: transform .28s var(--reel-ease), background-color .18s;
+}
+.claude-type .reel-replay:hover { background: var(--lime); transform: translateY(-2px); }
+
+.claude-type #overview .ov-edit :is(h2,h3,p,.ov-edit-label,.ov-edit-link,dd,dt) { color: var(--ink); }
+.claude-type #overview .ov-edit :is(.ov-edit-cert,.portfolio-cv-link) {
+  color: var(--ink);
+  background: var(--paper-bright);
+  border-color: var(--line);
+}
+.claude-type #overview .ov-edit :is(.ov-edit-cert,.portfolio-cv-link):hover { background: var(--lime); }
+.claude-type #overview .ov-edit .ov-a-role-dot { background: var(--accent); }
+.claude-type .anime-theme .ticker {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.claude-type .anime-theme .ticker :is(span,.ticker-dot) { color: var(--paper); }
+.claude-type .anime-theme .ticker .ticker-dot { color: var(--accent); }
+
+.claude-type .anime-theme :is(.fan-intro h2,.section-heading h2,.scene-toolkit h2,.ae-display) {
+  color: var(--ink);
+}
+.claude-type .anime-theme .coverflow-showcase .fan-card {
+  background: var(--paper-bright);
+  border-color: var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.claude-type .anime-theme .coverflow-showcase .fan-card.is-active {
+  background: var(--lime);
+  border-color: var(--ink);
+  box-shadow: 0 18px 34px #1212132a;
+}
+.claude-type .anime-theme .coverflow-showcase .fan-card.is-active .fan-card-image { border-color: var(--ink); }
+.claude-type .anime-theme .coverflow-showcase .cf-player { border-color: var(--line); }
+.claude-type .anime-theme .coverflow-showcase .cf-progress { accent-color: var(--accent); }
+
+.claude-type .anime-theme .experience-orbit .eo-scene {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.claude-type .experience-orbit .eo-scene-copy :is(span,strong,p) { color: var(--ink); }
+.claude-type .experience-orbit .ej-detail-top i { background: var(--accent); }
+.claude-type .experience-orbit .ej-list > button.is-current {
+  color: var(--ink);
+  background: var(--lime);
+  border-color: var(--ink);
+}
+.claude-type .anime-theme :is(.skill-card,.project-card,.experience-card,.cert-card) {
+  background: var(--paper-bright);
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: 12px;
+}
+.claude-type .anime-theme :is(.scene-toolkit-filters,.filters) button:is(.active,.is-active,.is-current,[aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--lime);
+  border-color: var(--ink);
+}
+
+.claude-type .pf-command-deck :is(.pf-deck-frame,.pf-deck-canvas) {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 15px;
+}
+.claude-type .pf-command-deck :is(.pf-deck-col small,.pf-deck-col a,.pf-deck-copy,.pf-deck-copy span,.pf-deck-backtop,.pf-ticker-track span) {
+  color: var(--paper);
+}
+.claude-type .pf-command-deck .pf-deck-dockcta {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.claude-type .pf-command-deck .pf-deck-dockcta:hover { background: var(--lime); }
+.claude-type .pf-command-deck .pf-deck-col a {
+  padding-inline: .55em;
+}
+.claude-type .pf-command-deck .pf-deck-col a:is(:hover,:focus-visible,:active) {
+  color: var(--reel-ink);
+  background: var(--paper-bright);
+}
+.claude-type .pf-command-deck .pf-deck-col a:focus-visible {
+  outline: 2px solid var(--paper-bright);
+  outline-offset: 3px;
+}
+.claude-type .pf-command-deck .pf-deck-backtop { background: transparent; border-color: #f5f0e770; }
+.claude-type .pf-command-deck :is(.pf-deck-ticker,.pf-deck-bottombar) {
+  background: var(--ink);
+  border-color: #f5f0e740;
+}
+.claude-type .pf-command-deck .pf-ticker-track b { color: var(--accent); }
+.claude-type .pf-command-deck .pf-deck-contours path { stroke: #f5f0e74d; }
+.claude-type .pf-command-deck .pf-deck-notch { background: var(--paper); }
+
+.claude-type .about-editorial .personal-hero {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 15px;
+}
+.claude-type .about-editorial .personal-hero :is(.ph-heading,.ph-given,.ph-last,.ph-bio,.ph-discover,.portfolio-cv-link) {
+  color: var(--ink);
+}
+.claude-type .about-editorial .personal-hero .ae-topline a { color: var(--ink); }
+.claude-type .about-editorial .ph-last i { color: var(--paper); }
+.claude-type .about-editorial .personal-hero .portfolio-cv-link { background: var(--paper); }
+.claude-type .about-editorial.anime-theme .ph-photo {
+  border-radius: 12px;
+  outline: 6px solid var(--paper);
+  background: var(--paper);
+  box-shadow: 0 12px 40px #12121335;
+}
+.claude-type .about-editorial.anime-theme .ph-photo:hover { border-radius: 12px; }
+.claude-type .about-editorial :is(.ae-photo-main,.ae-photo-small)::after { background: #d1df58b0; }
+.claude-type .about-editorial .ae-offscreen-title em { color: #a42b16; }
+.claude-type .anime-theme .ae-menu a[aria-current] { background: var(--lime); color: var(--ink); }
+
+.claude-type.route-arriving::after,
+.claude-type .route-curtain { background: var(--paper); }
+.claude-type .route-curtain-copy { color: var(--ink); }
+
+
+@media (max-width: 720px) {
+  .claude-type .anime-theme .cv-identity h1 > span { font-size: clamp(23px, 6.4vw, 43px); }
+  .claude-type .anime-theme .cv-identity h1 > strong { font-size: clamp(58px, 17vw, 96px) !important; }
+  .claude-type .anime-theme .cv-bio { top: 354px; }
+  .claude-type .reel-replay { margin-top: .2rem; }
+  .claude-type .about-editorial .personal-hero { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type .portfolio-reel.is-leaving {
+    pointer-events: none;
+    animation: portfolio-reel-wipe .58s var(--reel-ease) both;
+  }
+  .claude-type .anime-theme .portfolio-reel.is-leaving::backdrop {
+    background: transparent;
+  }
+  .claude-type.reel-arrived .cv-identity > :is(.cv-greeting,h1,.cv-role-window,.cv-role-dots,.reel-replay) {
+    animation: portfolio-type-in .66s var(--reel-ease) both;
+  }
+  .claude-type.reel-arrived .cv-identity h1 { animation-delay: .08s; }
+  .claude-type.reel-arrived .cv-identity .cv-role-window { animation-delay: .13s; }
+  .claude-type.reel-arrived .cv-identity .cv-role-dots { animation-delay: .17s; }
+  .claude-type.reel-arrived .reel-replay { animation-delay: .21s; }
+}
+@keyframes portfolio-reel-wipe {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes portfolio-type-in {
+  from { opacity: 0; transform: translateY(17px); clip-path: inset(80% 0 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+}
+
+.claude-type .anime-theme .cv-panel-skin::before { content: none; }
+
+.claude-type body.anime-theme #home .cv-rail { display: none; }
+.claude-type body.anime-theme #home .cv-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "panel";
+  gap: 0;
+}
+.claude-type #home .cv-panel { grid-area: panel; }
+.claude-type .anime-theme .portfolio-reel.is-leaving {
+  animation: portfolio-dissolve .58s ease-in-out both;
+}
+@keyframes portfolio-dissolve { to { opacity: 0; } }
+
+.claude-type .react-scroll-hud { display: none; }
+
+.claude-type #overview .ov-edit .ov-a-roles > a {
+  grid-template-columns: 8px minmax(0, 1fr);
+}
+
+.claude-type body.anime-theme #home .cv-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  row-gap: 18px;
+  padding: 24px;
+}
+.claude-type body.anime-theme #home :is(.cv-bio, .cv-featured) {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  justify-self: end;
+}
+.claude-type body.anime-theme #home .cv-bio {
+  grid-row: 2;
+  width: 100%;
+  max-width: 315px;
+}
+.claude-type body.anime-theme #home .cv-featured {
+  grid-row: 3;
+  margin: 0;
+}
+.claude-type body.anime-theme #home :is(.cv-topnav,.cv-work-counter) {
+  border: 1px solid #8f887c;
+  background: var(--paper-bright);
+  box-shadow: none;
+}
+.claude-type body.anime-theme #home .cv-topnav {
+  top: 12px;
+  border-radius: 10px;
+}
+@media (max-width: 720px) {
+  .claude-type body.anime-theme #home .cv-panel {
+    height: auto;
+    min-height: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding: 320px 17px 20px;
+  }
+  .claude-type body.anime-theme #home :is(.cv-bio,.cv-featured) {
+    grid-column: 1;
+  }
+  .claude-type body.anime-theme #home .cv-bio {
+    justify-self: start;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type .pf-command-deck .pf-deck-contours {
+    transform-origin: 50% 50%;
+    animation: portfolio-contours-drift 6s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+  .claude-type .pf-command-deck .pf-deck-contours.is-in-view {
+    animation-play-state: running;
+  }
+}
+
+@keyframes portfolio-contours-drift {
+  0%, 100% { transform: translate3d(-1.5%, 1%, 0) scale(1.04); opacity: .36; }
+  50% { transform: translate3d(1.5%, -1%, 0) scale(1.2); opacity: .7; }
+}
+
+/* Carry the intro's paper, ink, and lime into the public pages. */
+.claude-type .anime-theme :is(#home.cover-hero.react-hero, #home .cv-root) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.claude-type body.anime-theme #home .cv-shell { height: auto; }
+.claude-type body.anime-theme #home .cv-panel {
+  --hero-gutter: clamp(28px, 4.4vw, 64px);
+  height: auto;
+  min-height: clamp(580px, 52vw, 720px);
+  grid-template-columns: minmax(0, 1.34fr) minmax(240px, 1fr);
+  grid-template-rows: auto auto;
+  gap: 24px clamp(30px, 5vw, 90px);
+  align-content: center;
+  padding: 112px var(--hero-gutter) 66px;
+}
+.claude-type .anime-theme #home .cv-panel-skin {
+  border-radius: 10px;
+  border-color: var(--line);
+}
+.claude-type body.anime-theme #home .cv-identity {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: center;
+  transform: none;
+}
+.claude-type body.anime-theme #home .cv-greeting {
+  color: var(--ink);
+  font: 600 11px/1.4 ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+.claude-type body.anime-theme #home .cv-identity h1 {
+  margin-block: clamp(20px, 2.75vw, 44px) 22px !important;
+}
+.claude-type body.anime-theme #home .cv-identity h1 > span {
+  font-size: clamp(34px, 5.2vw, 76px);
+}
+.claude-type body.anime-theme #home .cv-identity h1 > strong {
+  font-size: clamp(80px, 12vw, 178px) !important;
+  letter-spacing: -.062em !important;
+}
+.claude-type .anime-theme #home .cv-identity h1 i { color: #77812d; }
+.claude-type .anime-theme #home .cv-role-window {
+  background: var(--lime);
+  border-radius: 3px;
+  padding-inline: 10px;
+  width: fit-content;
+  max-width: 100%;
+}
+.claude-type .anime-theme #home .cv-role-window #role-text {
+  color: var(--ink);
+  font: 700 clamp(10px, 1vw, 14px)/1.25 ui-monospace, monospace;
+  letter-spacing: .035em;
+}
+.claude-type .anime-theme #home .cv-role-dots button.is-current::before {
+  background: #77812d;
+}
+.claude-type body.anime-theme #home .cv-bio {
+  grid-row: 1;
+  justify-self: stretch;
+  align-self: end;
+  max-width: none;
+  padding-top: 15px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.claude-type body.anime-theme #home .cv-bio p { line-height: 1.57; }
+.claude-type body.anime-theme #home .cv-bio > span {
+  font: 600 11px/1.45 ui-monospace, monospace;
+  color: var(--muted);
+}
+.claude-type body.anime-theme #home .cv-featured {
+  grid-row: 2;
+  justify-self: stretch;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.15;
+  border: 5px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: 0 14px 26px #12121324;
+}
+.claude-type .anime-theme #home .cv-featured-shade {
+  background: linear-gradient(to top, #121213 0%, #12121392 32%, transparent 75%);
+}
+.claude-type .anime-theme #home .cv-featured-copy small {
+  color: var(--lime);
+  font-family: ui-monospace, monospace;
+}
+.claude-type body.anime-theme #home :is(.cv-topnav,.cv-work-counter) {
+  background: var(--paper-bright);
+  border-color: var(--line);
+  border-radius: 8px;
+}
+.claude-type body.anime-theme #home .cv-topnav a {
+  font: 600 clamp(9px, 1vw, 12px)/1.3 ui-monospace, monospace;
+  padding: 5px 6px;
+}
+.claude-type .anime-theme #home .cv-topnav a:is(:hover,:focus-visible) {
+  background: var(--lime);
+}
+.claude-type .anime-theme #home :is(.cv-work-counter,.lfj-badge,.hero-language) {
+  z-index: 10;
+}
+.claude-type .anime-theme #home .cv-scroll {
+  bottom: 20px;
+  z-index: 8;
+}
+.claude-type .anime-theme #home .cv-scroll-label { bottom: 36px; }
+
+.claude-type #overview .ov-edit .ov-edit-cert {
+  background: var(--ink);
+  color: var(--paper-bright);
+  border-color: var(--ink);
+  border-radius: 8px;
+}
+.claude-type #overview .ov-edit .ov-edit-cert small { color: #dadad0; }
+.claude-type #overview .ov-edit .ov-edit-cert > svg { color: var(--lime); }
+.claude-type #overview .ov-edit .ov-edit-cert:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+.claude-type #overview .ov-edit .ov-edit-cert:hover :is(small,svg) { color: var(--ink); }
+
+.claude-type .anime-theme #projects .coverflow-showcase {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.claude-type .anime-theme #projects .coverflow-showcase .fan-masthead {
+  background: var(--ink);
+  color: var(--paper-bright);
+  font: 600 clamp(9px, .95vw, 12px)/1.4 ui-monospace, monospace;
+}
+.claude-type .anime-theme #projects .fan-intro h2 {
+  font-size: clamp(29px, 5vw, 70px);
+}
+.claude-type .anime-theme #projects .fan-intro h2 em {
+  color: var(--ink);
+  font-family: var(--font-editorial) !important;
+  font-style: italic;
+  font-weight: 400 !important;
+}
+.claude-type .anime-theme #projects .fan-card { border-radius: 9px; }
+.claude-type .anime-theme #projects .fan-card.is-active { box-shadow: 0 16px 26px #12121333; }
+
+.claude-type .anime-theme :is(#skills,#experience) .section-heading {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(18px, 3vw, 36px);
+}
+.claude-type .anime-theme :is(#skills,#experience) .section-heading h2 em {
+  color: var(--ink);
+}
+.claude-type .anime-theme .skill-card {
+  border-radius: 8px;
+  box-shadow: none;
+}
+.claude-type .anime-theme .skill-card .skill-icon { color: #48521a; }
+.claude-type .about-editorial .personal-hero {
+  border-color: var(--line);
+  border-radius: 10px;
+}
+.claude-type .about-editorial .ph-last i { color: #77812d; }
+.claude-type .pf-command-deck .pf-deck-dockcta {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.claude-type .pf-command-deck .pf-deck-dockcta:hover { background: var(--paper); }
+
+@media (min-width: 721px) and (max-width: 980px) {
+  .claude-type body.anime-theme #home .cv-panel { padding-top: 155px; min-height: 600px; }
+}
+@media (max-width: 720px) {
+  .claude-type body.anime-theme #home .cv-panel {
+    --hero-gutter: clamp(20px, 5vw, 30px);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 24px;
+    padding: 124px var(--hero-gutter) 29px;
+  }
+  .claude-type body.anime-theme #home .cv-identity { grid-area: 1 / 1; }
+  .claude-type body.anime-theme #home .cv-identity h1 > span { font-size: clamp(30px, 9vw, 52px); }
+  .claude-type body.anime-theme #home .cv-identity h1 > strong { font-size: clamp(68px, 21vw, 112px) !important; }
+  .claude-type body.anime-theme #home .cv-bio { grid-area: 2 / 1; }
+  .claude-type body.anime-theme #home .cv-featured { grid-area: 3 / 1; }
+  .claude-type body.anime-theme #home .cv-topnav { top: 49px; }
+  .claude-type body.anime-theme #home .cv-work-counter {
+    top: 13px;
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: max-content;
+    padding: 6px 9px;
+    border-radius: 8px;
+  }
+  .claude-type body.anime-theme #home .cv-work-counter > strong { font-size: 12px; }
+  .claude-type body.anime-theme #home .cv-work-counter > span { font-size: 8px; letter-spacing: 0; }
+  .claude-type body.anime-theme #home .cv-work-counter > small { display: none; }
+  .claude-type body.anime-theme #home .cv-status.lfj-badge { top: 17px; }
+  .claude-type body.anime-theme #home .hero-language { top: 17px; }
+  .claude-type .anime-theme #home :is(.cv-scroll,.cv-scroll-label) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type.reel-arrived #home :is(.cv-bio,.cv-featured) {
+    animation: portfolio-type-in .65s var(--reel-ease) both;
+  }
+  .claude-type.reel-arrived #home .cv-bio { animation-delay: .17s; }
+  .claude-type.reel-arrived #home .cv-featured { animation-delay: .25s; }
+}
+
+/* Continue the reel's wipe, lift, and stagger at the scale of the page. */
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type .portfolio-motion-entered[data-portfolio-motion="title"] {
+    animation: portfolio-heading-reveal .88s var(--reel-ease) backwards !important;
+  }
+  .claude-type .portfolio-motion-entered[data-portfolio-motion="row"] {
+    animation: portfolio-row-rise .62s var(--reel-ease) var(--portfolio-motion-delay,0ms) backwards !important;
+  }
+  .claude-type .portfolio-motion-entered[data-portfolio-motion="panel"] {
+    animation: portfolio-panel-reveal .77s var(--reel-ease) !important;
+  }
+  .claude-type.reel-arrived #home .cv-panel-skin::after {
+    animation: portfolio-frame-reveal .8s var(--reel-ease) both;
+  }
+  .claude-type.reel-arrived #home .cv-identity h1 {
+    animation: portfolio-heading-reveal .88s var(--reel-ease) .14s backwards !important;
+  }
+  .claude-type.reel-arrived #home .cv-role-window { animation-delay: .24s; }
+  .claude-type.reel-arrived #home .cv-bio { animation-delay: .25s; }
+  .claude-type.reel-arrived #home .cv-featured {
+    animation: portfolio-panel-reveal .82s var(--reel-ease) .32s backwards;
+  }
+  .claude-type #home .cv-featured > img,
+  .claude-type #projects .fan-card-image > img {
+    transition: scale .55s var(--reel-ease);
+  }
+  .claude-type #home .cv-featured:focus-visible > img,
+  .claude-type #projects .fan-card:focus-visible .fan-card-image > img {
+    scale: 1.06;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .claude-type #home .cv-featured:hover > img,
+    .claude-type #projects .fan-card.is-active:hover .fan-card-image > img {
+      scale: 1.06;
+    }
+  }
+}
+
+@keyframes portfolio-heading-reveal {
+  from { opacity: .18; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes portfolio-row-rise {
+  from { opacity: .22; transform: translate3d(0,18px,0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes portfolio-panel-reveal {
+  from { opacity: .2; clip-path: inset(10% 0 36%); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes portfolio-frame-reveal {
+  from { opacity: 0; }
+  to { opacity: .62; }
+}
+
+.reel-exit { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type .anime-theme .portfolio-reel.is-leaving {
+    animation: none;
+    background: transparent;
+  }
+  .portfolio-reel.is-leaving canvas { visibility: hidden; }
+  .portfolio-reel.is-leaving .reel-exit {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    grid-template-rows: repeat(6, 1fr);
+  }
+  .portfolio-reel.is-leaving .reel-exit span {
+    background: var(--lime);
+    animation: portfolio-exit-step .7s cubic-bezier(.72,0,.2,1) var(--exit-delay) both;
+  }
+
+  .claude-type.reel-arrived #home .cv-identity h1 {
+    animation: portfolio-home-lettering 1.18s var(--reel-ease) .21s backwards !important;
+  }
+  .claude-type.reel-arrived #home .cv-role-window {
+    animation: portfolio-heading-reveal .9s var(--reel-ease) .47s backwards;
+  }
+  .claude-type.reel-arrived #home .cv-featured {
+    animation: portfolio-home-card 1.12s var(--reel-ease) .45s backwards;
+  }
+  .claude-type #home .cv-featured.portfolio-motion-entered > img {
+    animation: portfolio-featured-drift 8s ease-in-out infinite alternate;
+  }
+  .claude-type .portfolio-motion-entered[data-portfolio-motion="title"] {
+    animation: portfolio-heading-reveal 1.02s var(--reel-ease) backwards !important;
+  }
+  .claude-type .portfolio-motion-entered[data-portfolio-motion="row"] {
+    animation: portfolio-row-rise .84s var(--reel-ease) var(--portfolio-motion-delay,0ms) backwards !important;
+  }
+  .claude-type .portfolio-motion-entered[data-portfolio-motion="panel"] {
+    animation: portfolio-home-card 1.03s var(--reel-ease) .14s backwards !important;
+  }
+  .claude-type #projects .fan-artboard.portfolio-motion-entered .fan-card {
+    animation: portfolio-fan-open .94s var(--reel-ease) .26s backwards;
+  }
+  .claude-type .portfolio-motion-entered[data-portfolio-motion="title"] em {
+    background: linear-gradient(var(--lime),var(--lime)) left 84% / 0 28% no-repeat;
+    animation: portfolio-highlight .77s var(--reel-ease) .28s forwards;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+@keyframes portfolio-exit-step {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(101%,0,0); }
+}
+@keyframes portfolio-home-lettering {
+  from { opacity: 0; transform: translate3d(0,64px,0); clip-path: inset(100% 0 0); }
+  30% { opacity: 1; }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@keyframes portfolio-home-card {
+  from { opacity: .12; clip-path: inset(0 0 92% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes portfolio-featured-drift {
+  from { transform: scale(1.06) translate3d(-1.9%,0,0); }
+  to { transform: scale(1.12) translate3d(2.4%,1.4%,0); }
+}
+@keyframes portfolio-fan-open {
+  from { opacity: .05; clip-path: inset(65% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes portfolio-highlight {
+  to { background-size: 100% 28%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type #projects .cf-player.portfolio-motion-entered {
+    animation: portfolio-controls-appear .66s var(--reel-ease) !important;
+  }
+}
+
+@keyframes portfolio-controls-appear {
+  from { opacity: .42; }
+  to { opacity: 1; }
+}
+
+/* Keep these interactive or layered surfaces visible while their contents move. */
+html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero):is([data-reveal-state],.reveal,.ae-reveal),
+html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data-reveal-state] {
+  opacity: 1;
+  translate: none;
+  filter: none;
+  pointer-events: auto;
+  transition: none;
+}
+html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero)[data-reveal-state]::after,
+html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data-reveal-state]::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type :is(#projects,#skills) .portfolio-motion-entered[data-portfolio-motion],
+  .claude-type .personal-hero .ph-photo.portfolio-motion-entered {
+    animation: none !important;
+  }
+  .claude-type #projects .fan-artboard.portfolio-motion-entered .fan-card {
+    animation: none;
+  }
+  .claude-type #projects .fan-artboard.portfolio-motion-entered .fan-card-image > img,
+  .claude-type .personal-hero .ph-photo.portfolio-motion-entered > img {
+    animation: portfolio-media-settle .74s var(--reel-ease) backwards;
+  }
+  .claude-type #skills .skill-card.portfolio-motion-entered :is(h3,.skill-icon) {
+    animation: portfolio-skill-settle .58s var(--reel-ease) var(--portfolio-motion-delay,0ms) backwards;
+  }
+}
+@keyframes portfolio-media-settle {
+  from { scale: 1.065; }
+  to { scale: 1; }
+}
+@keyframes portfolio-skill-settle {
+  from { transform: translateY(7px); }
+  to { transform: none; }
+}
+
+.claude-type .anime-theme .site-header.clean-header,
+.claude-type .anime-theme.scrolled .site-header.clean-header {
+  top: max(10px, env(safe-area-inset-top));
+  width: min(calc(100% - 28px), 316px);
+  min-height: 46px;
+  padding: 4px 12px 4px 15px;
+  gap: 12px;
+  border: 1px solid #ffffff29;
+  border-radius: 999px;
+  background: #1b1d1a;
+  color: #fffdf3;
+  box-shadow: 0 5px 20px #12121325;
+  backdrop-filter: none;
+}
+.claude-type .anime-theme .clean-header > .brand,
+.claude-type .anime-theme .clean-header .contact-link,
+.claude-type .anime-theme .clean-header .language-switch a {
+  color: #fffdf3;
+}
+.claude-type .anime-theme .clean-header > .brand {
+  font-size: clamp(14px,3.9vw,17px);
+  white-space: nowrap;
+}
+.claude-type .anime-theme .clean-header .header-actions { gap: clamp(7px, 2vw, 15px); }
+.claude-type .anime-theme .clean-header .language-switch a[aria-current="true"] {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.claude-type .anime-theme .clean-header :is(.contact-link,.language-switch a):is(:hover,:focus-visible) {
+  color: var(--lime);
+  background: transparent;
+}
+@media (max-width: 720px) {
+  .claude-type body.anime-theme #home .cv-panel {
+    grid-template-rows: auto auto auto auto;
+    padding-top: 107px;
+  }
+  .claude-type body.anime-theme #home .cv-work-counter {
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    grid-area: 3 / 1;
+    justify-self: start;
+    margin-top: -6px;
+    min-height: 29px;
+  }
+  .claude-type body.anime-theme #home .cv-featured { grid-area: 4 / 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .claude-type .route-curtain.route-curtain-stairs {
+    display: grid;
+    inset: 0;
+    grid-template-rows: repeat(6,minmax(0,1fr));
+    place-items: stretch;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: auto;
+  }
+  .claude-type .route-curtain-stairs > span {
+    display: block;
+    margin-bottom: -1px;
+    background: var(--lime);
+  }
+  html.claude-type.route-stair-arriving::after {
+    display: block;
+    background: var(--lime);
+  }
+}
+
+.claude-type body.anime-theme #home .cv-topnav {
+  min-height: 0;
+  gap: clamp(4px, 1.15vw, 13px);
+  padding: 4px 6px;
+  max-width: calc(100% - 40px);
+  border: 1px solid #ffffff29;
+  border-radius: 999px;
+  background: #1b1d1a;
+  color: #fffdf3;
+  box-shadow: 0 5px 15px #12121327;
+  backdrop-filter: none;
+}
+.claude-type body.anime-theme #home .cv-topnav a {
+  color: #fffdf3;
+  border-radius: 999px;
+  padding: 9px clamp(7px, 1.4vw, 16px);
+  transition: background-color .2s, color .2s;
+}
+.claude-type body.anime-theme #home .cv-topnav a:is(:hover,:focus-visible,:active) {
+  color: var(--ink);
+  background: var(--lime);
+}
+
+/* Fit the same five-card arrangement within the phone viewport. */
+@media (max-width: 720px) {
+  .claude-type .anime-theme #projects .coverflow-showcase {
+    --cf-card: clamp(138px, 45vw, 244px);
+    --cf-height: clamp(199px, 61vw, 326px);
+    --cf-step: clamp(54px, 19vw, 112px);
+  }
+  .claude-type .anime-theme #projects .fan-artboard {
+    height: calc(var(--cf-height) + 36px);
+    overflow: hidden;
+  }
+  .claude-type .anime-theme #projects .fan-deck {
+    perspective: none;
+    transform-style: flat;
+  }
+  .claude-type .anime-theme #projects .fan-card {
+    transform: translate(-50%, -50%)
+      translate3d(calc(var(--fan-offset) * var(--cf-step)), calc(var(--fan-distance) * 4px), 0)
+      perspective(850px) rotateY(calc(var(--fan-offset) * -18deg))
+      scale(calc(1 - var(--fan-distance) * .105));
+    box-shadow: 0 7px 18px #12121322;
+  }
+  .claude-type .anime-theme #projects .fan-card.is-active {
+    border-color: var(--ink);
+    box-shadow: 0 10px 22px #12121335;
+  }
+  .claude-type .anime-theme #projects .cf-caption {
+    flex-basis: 64px;
+    padding-inline: 5px;
+  }
+  .claude-type .anime-theme #projects .cf-caption > strong {
+    font-size: clamp(10px, 3.05vw, 15px);
+  }
+  .claude-type .anime-theme #projects .cf-index {
+    left: 6px;
+    top: 6px;
+    width: 20px;
+    height: 20px;
+    backdrop-filter: none;
+  }
+}

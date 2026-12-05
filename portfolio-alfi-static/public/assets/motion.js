@@ -43,5 +43,42 @@
  addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(scrollFrame);},{passive:true});addEventListener('resize',scrollFrame);
  preference.addEventListener('change',()=>{halo.classList.remove('is-active');if(pointerFrame)cancelAnimationFrame(pointerFrame);pointerFrame=0;scrollFrame();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pointerFrame)cancelAnimationFrame(pointerFrame);pointerFrame=0;halo.classList.remove('is-active');}});
+ const contours=document.querySelector('.pf-deck-contours');
+ if(contours&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(([entry])=>contours.classList.toggle('is-in-view',entry.isIntersecting));
+  observer.observe(contours);
+ }
+ // Play section entrances once and pause the featured image offscreen.
+ if('IntersectionObserver' in window){
+  const groups=[
+   ['#overview .ov-a-intro h2, #projects .fan-intro h2, #experience .section-heading h2, #skills .section-heading h2, .ae-display, .ae-offscreen-title', 'title'],
+   ['#overview .ov-a-roles > a, #overview .ov-edit-facts > div, #skills .skill-card, .ae-skill-row, .ae-experience-row, .pf-deck-col > a','row'],
+   ['#projects .fan-artboard, #projects .cf-player, .experience-orbit .eo-device, .experience-orbit .ej-detail-content, .personal-hero .ph-photo, .ae-polaroid', 'panel']
+  ];
+  const observer=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+    if(target.matches('#home .cv-featured')){
+     target.classList.toggle('portfolio-motion-entered',isIntersecting&&!preference.matches);
+    }else if(isIntersecting){
+     observer.unobserve(target);
+     if(!preference.matches)target.classList.add('portfolio-motion-entered');
+    }
+   }
+  },{threshold:.14});
+  function observeMotion(){
+   const featured=document.querySelector('#home .cv-featured');
+   if(featured)observer.observe(featured);
+   for(const [selector,variant] of groups){
+    document.querySelectorAll(selector).forEach((element,index)=>{
+     if(element.dataset.portfolioMotion)return;
+     element.dataset.portfolioMotion=variant;
+     if(variant==='row')element.style.setProperty('--portfolio-motion-delay',`${(index%4)*65}ms`);
+     observer.observe(element);
+    });
+   }
+  }
+  document.addEventListener('portfolio:content-ready',observeMotion);
+  observeMotion();
+ }
  root.classList.add('motion-ready');scrollFrame();
 })();

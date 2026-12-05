@@ -1,0 +1,85 @@
+@font-face {
+  font-family: "Alfi Serif";
+  src: url("fonts/noto-serif-display-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root.claude-type {
+  --font-display: "Bricolage Grotesque", "Outfit", sans-serif;
+  --font-heading: var(--font-display);
+  --font-editorial: "Alfi Serif", Georgia, serif;
+}
+
+.portfolio-reel[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  color: #121213;
+  background: #e1e1dc;
+}
+
+.anime-theme .portfolio-reel::backdrop {
+  background: #121213;
+  backdrop-filter: none;
+}
+.portfolio-reel canvas { display: block; width: 100%; height: 100%; }
+
+.portfolio-reel button,
+.reel-replay {
+  font: 700 .875rem "Bricolage Grotesque", sans-serif;
+  border-radius: 100px;
+  cursor: pointer;
+}
+
+.portfolio-reel button {
+  position: absolute;
+  top: max(.75rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0 1rem;
+  color: #121213;
+  background: #f5f0e7;
+  border: 1px solid #12121355;
+}
+
+.portfolio-reel button:focus-visible,
+.reel-replay:focus-visible {
+  outline: 3px solid #3538ee;
+  outline-offset: 4px;
+}
+
+.reel-replay {
+  display: inline-flex;
+  align-items: center;
+  margin-top: .85rem;
+  min-height: 44px;
+  padding: 0 .9rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.reel-replay[hidden] { display: none; }
+.reel-replay:hover { background: #1212130c; }
+
+.claude-type .anime-theme .cv-identity h1 > span,
+.claude-type .anime-theme .ph-heading .ph-given,
+.claude-type .identity-name .identity-given {
+  font-family: var(--font-editorial) !important;
+  font-style: italic;
+  font-weight: 400;
+}
