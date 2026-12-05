@@ -36,7 +36,14 @@
   background: #121213;
   backdrop-filter: none;
 }
-.portfolio-reel canvas { display: block; width: 100%; height: 100%; }
+.portfolio-reel canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
 .portfolio-reel button,
 .reel-replay {

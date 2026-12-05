@@ -2,6 +2,35 @@
 (() => {
  const html=document.documentElement,preference=matchMedia('(prefers-reduced-motion: reduce)');
  const selector='.reveal,.ae-reveal,[data-scroll-reveal],.skill-card,.ae-skill-row,.ae-experience-row,.ae-polaroid';
+ // On touch devices run each entrance once, without measuring every row while scrolling.
+ if (matchMedia('(pointer: coarse)').matches && 'IntersectionObserver' in window) {
+  html.classList.remove('scroll-reveal-ready');
+  const seen = new WeakSet();
+  const reveal = element => element.classList.add('visible','ae-visible');
+  const observer = new IntersectionObserver(entries => {
+   for (const entry of entries) if (entry.isIntersecting) {
+    reveal(entry.target);
+    observer.unobserve(entry.target);
+   }
+  }, {rootMargin:'48px 0px'});
+  function register(container) {
+   const elements = container.matches?.(selector) ? [container, ...container.querySelectorAll(selector)] : container.querySelectorAll(selector);
+   for (const element of elements) {
+    if (seen.has(element)) continue;
+    seen.add(element);
+    if (preference.matches) reveal(element);
+    else observer.observe(element);
+   }
+  }
+  register(document);
+  new MutationObserver(records => {
+   for (const record of records) for (const node of record.addedNodes) {
+    if (node.nodeType === 1) register(node);
+   }
+  }).observe(document.body,{childList:true,subtree:true});
+  clearTimeout(window.portfolioRevealFallback);
+  return;
+ }
  const items=new Map(),active=new Set();
  let observer,frame=0,queued=false,lastScrollY=window.scrollY;
  const enabled=()=>!preference.matches&&'IntersectionObserver' in window;

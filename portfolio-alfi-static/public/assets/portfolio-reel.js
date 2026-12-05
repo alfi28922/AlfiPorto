@@ -38,7 +38,7 @@
     exitPanels.append(panel);
   }
   const canvas = dialog.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', {alpha: false});
   if (!ctx) return;
   function text(value, x, y, size, {color = black, align = 'left', family = sans,
     style = '800', maxWidth = W} = {}) {
@@ -280,8 +280,13 @@
   let focusBefore;
 
   function resize() {
-    width = dialog.clientWidth;
-    height = dialog.clientHeight;
+    const box = canvas.getBoundingClientRect();
+    const nextWidth = box.width;
+    const nextHeight = box.height;
+    if (!nextWidth || !nextHeight) return;
+    if (nextWidth === width && nextHeight === height) return;
+    width = nextWidth;
+    height = nextHeight;
     portrait = width < height;
     scale = portrait ? width / W : Math.min(width / W, height / H);
     stageWidth = width / scale;
@@ -290,6 +295,8 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
   }
+
+  const surfaceObserver = new ResizeObserver(resize);
 
   function render(time) {
     let index = scenes.length - 1;
@@ -329,7 +336,7 @@
     active = false;
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
-    removeEventListener('resize', resize);
+    surfaceObserver.disconnect();
     root.classList.remove('intro-pending');
     root.classList.add('entry-complete', 'reel-arrived');
     if (reducedMotion.matches) {
@@ -349,7 +356,7 @@
     dialog.showModal();
     active = true;
     resize();
-    addEventListener('resize', resize);
+    surfaceObserver.observe(canvas);
     clearTimeout(window.entryFallback);
     timeout = setTimeout(finish, (duration + .25) * 1000);
     const start = performance.now();
