@@ -271,7 +271,6 @@
       line(sx*x, sy*y, sx*(x-17), sy*y, color, 1.4);
       line(sx*x, sy*y, sx*x, sy*(y-17), color, 1.4);
     }
-    label('ALFI.DEV  /  PORTFOLIO', -x + 29, -y + 30, portrait ? 26 : 11, {color});
     ctx.restore();
   }
 

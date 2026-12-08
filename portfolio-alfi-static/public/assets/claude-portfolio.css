@@ -782,17 +782,17 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
   min-height: 46px;
   padding: 4px 12px 4px 15px;
   gap: 12px;
-  border: 1px solid #ffffff29;
+  border: 1px solid #dfd3c3;
   border-radius: 999px;
-  background: #1b1d1a;
-  color: #fffdf3;
+  background: rgba(255, 250, 241, .78);
+  color: #554635;
   box-shadow: 0 5px 20px #12121325;
-  backdrop-filter: none;
+  backdrop-filter: blur(8px);
 }
 .claude-type .anime-theme .clean-header > .brand,
 .claude-type .anime-theme .clean-header .contact-link,
 .claude-type .anime-theme .clean-header .language-switch a {
-  color: #fffdf3;
+  color: #554635;
 }
 .claude-type .anime-theme .clean-header > .brand {
   font-size: clamp(14px,3.9vw,17px);
@@ -800,11 +800,11 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
 }
 .claude-type .anime-theme .clean-header .header-actions { gap: clamp(7px, 2vw, 15px); }
 .claude-type .anime-theme .clean-header .language-switch a[aria-current="true"] {
-  color: var(--lime);
-  border-color: var(--lime);
+  color: #433829;
+  border-color: #433829;
 }
 .claude-type .anime-theme .clean-header :is(.contact-link,.language-switch a):is(:hover,:focus-visible) {
-  color: var(--lime);
+  color: #433829;
   background: transparent;
 }
 @media (max-width: 720px) {
@@ -851,15 +851,15 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
   gap: clamp(4px, 1.15vw, 13px);
   padding: 4px 6px;
   max-width: calc(100% - 40px);
-  border: 1px solid #ffffff29;
+  border: 1px solid #dfd3c3;
   border-radius: 999px;
-  background: #1b1d1a;
-  color: #fffdf3;
+  background: rgba(255, 250, 241, .78);
+  color: #554635;
   box-shadow: 0 5px 15px #12121327;
   backdrop-filter: none;
 }
 .claude-type body.anime-theme #home .cv-topnav a {
-  color: #fffdf3;
+  color: #554635;
   border-radius: 999px;
   padding: 9px clamp(7px, 1.4vw, 16px);
   transition: background-color .2s, color .2s;
@@ -911,21 +911,14 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
   }
 }
 
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  #experience > .experience-wipe { position: relative; }
-  #experience > .experience-wipe::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: #ddcfbe;
-    transform: scaleX(0);
-    transform-origin: right center;
-    animation: experience-touch-wipe .72s cubic-bezier(.22,1,.36,1) backwards;
-  }
-}
-@keyframes experience-touch-wipe {
-  from { transform: scaleX(1); }
-  to { transform: scaleX(0); }
+
+.touch-wipe-anchor { position: relative; }
+.touch-wipe-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  pointer-events: none;
+  background: #ddcfbe;
+  transform-origin: right center;
 }

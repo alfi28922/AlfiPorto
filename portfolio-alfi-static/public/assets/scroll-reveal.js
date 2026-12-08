@@ -5,11 +5,21 @@
  // On touch devices run each entrance once, without measuring every row while scrolling.
  if (matchMedia('(pointer: coarse)').matches && 'IntersectionObserver' in window) {
   html.classList.remove('scroll-reveal-ready');
+  const touchTargets = selector + ',.cv-identity,.cv-bio,.cv-featured,.ph-copy,.ph-photo,.filters,.section-heading,.fan-artboard,.cf-player,.fan-intro,.pf-deck-col';
   const seen = new WeakSet();
   const reveal = element => {
    element.classList.add('visible','ae-visible');
-   if (element.matches('#experience > .section-heading, #experience > .filters'))
-    element.classList.add('experience-wipe');
+   if (preference.matches || !element.animate || element.closest('dialog')) return;
+   // Animate individual blocks instead of covering an entire nested section twice.
+   if (element.querySelector(touchTargets)) return;
+   if (getComputedStyle(element).position === 'static') element.classList.add('touch-wipe-anchor');
+   const layer = document.createElement('span');
+   layer.className = 'touch-wipe-layer';
+   layer.setAttribute('aria-hidden','true');
+   element.append(layer);
+   layer.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],
+    {duration:720,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}).finished
+    .then(() => layer.remove(), () => layer.remove());
   };
   const observer = new IntersectionObserver(entries => {
    for (const entry of entries) if (entry.isIntersecting) {
@@ -18,7 +28,7 @@
    }
   }, {threshold:0.12});
   function register(container) {
-   const elements = container.matches?.(selector) ? [container, ...container.querySelectorAll(selector)] : container.querySelectorAll(selector);
+   const elements = container.matches?.(touchTargets) ? [container, ...container.querySelectorAll(touchTargets)] : container.querySelectorAll(touchTargets);
    for (const element of elements) {
     if (seen.has(element)) continue;
     seen.add(element);
@@ -26,12 +36,24 @@
     else observer.observe(element);
    }
   }
-  register(document);
-  new MutationObserver(records => {
+  function startWatching() {
+   register(document);
+   new MutationObserver(records => {
    for (const record of records) for (const node of record.addedNodes) {
     if (node.nodeType === 1) register(node);
    }
-  }).observe(document.body,{childList:true,subtree:true});
+   }).observe(document.body,{childList:true,subtree:true});
+  }
+  if (html.classList.contains('intro-pending')) {
+   const introObserver = new MutationObserver(() => {
+    if (html.classList.contains('intro-pending')) return;
+    introObserver.disconnect();
+    const reel = document.querySelector('.portfolio-reel[open]');
+    if (reel) reel.addEventListener('close', startWatching, {once:true});
+    else startWatching();
+   });
+   introObserver.observe(html,{attributes:true,attributeFilter:['class']});
+  } else startWatching();
   clearTimeout(window.portfolioRevealFallback);
   return;
  }
