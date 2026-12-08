@@ -940,7 +940,7 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
   backdrop-filter: blur(12px) saturate(1.15);
   box-shadow: inset 0 1px 1px white, 0 4px 14px #45372116;
 }
-.world-clock summary, .world-clock-list > div {
+.world-clock summary, .world-clock-list > button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -955,5 +955,10 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
 .world-clock summary i { font: normal 14px sans-serif; }
 .world-clock[open] summary i { transform: rotate(180deg); }
 .world-clock-list { border-top: 1px solid #64554224; padding-block: 4px 9px; }
-.world-clock-list > div { padding-block: 5px; }
+.world-clock-list > button { padding-block: 5px; }
 .world-clock-list small { display:block; font-size: 10px; opacity: .75; }
+
+.world-clock .clock-reading { display: grid; gap: 2px; text-align: center; padding-block: 5px; }
+.world-clock .clock-reading small { display: block; font: 500 10px/1.25 sans-serif; white-space: nowrap; color: #665847; }
+.world-clock-list button { width: 100%; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: start; }
+.world-clock-list button:is(:hover,:focus-visible,[aria-pressed="true"]) { background-color: #6b614711; }

@@ -9,7 +9,7 @@
   const seen = new WeakSet();
   const reveal = element => {
    element.classList.add('visible','ae-visible');
-   if (preference.matches || !element.animate || element.closest('dialog, footer, #projects')) return;
+   if (preference.matches || !element.animate || element.closest('dialog, footer, #projects, #home')) return;
    // Animate individual blocks instead of covering an entire nested section twice.
    if (element.querySelector(touchTargets)) return;
    if (getComputedStyle(element).position === 'static') element.classList.add('touch-wipe-anchor');
