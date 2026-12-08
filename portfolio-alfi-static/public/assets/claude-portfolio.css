@@ -778,7 +778,8 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
 .claude-type .anime-theme .site-header.clean-header,
 .claude-type .anime-theme.scrolled .site-header.clean-header {
   top: max(10px, env(safe-area-inset-top));
-  width: min(calc(100% - 28px), 316px);
+  width: max-content;
+  max-width: calc(100% - 28px);
   min-height: 46px;
   padding: 4px 12px 4px 15px;
   gap: 12px;
