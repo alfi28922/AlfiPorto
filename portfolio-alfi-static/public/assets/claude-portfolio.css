@@ -923,3 +923,37 @@ html.claude-type.scroll-reveal-ready :is(#projects,#skills,.personal-hero) [data
   background: #ddcfbe;
   transform-origin: right center;
 }
+
+.claude-type body.anime-theme #home .world-clock {
+  display: block;
+  width: max-content;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  padding: 0;
+  pointer-events: auto;
+  border: 1px solid #fff9;
+  border-radius: 24px;
+  color: var(--ink);
+  background: linear-gradient(135deg,#fffc,#faf7edb8);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: inset 0 1px 1px white, 0 4px 14px #45372116;
+}
+.world-clock summary, .world-clock-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+}
+.world-clock summary { min-height: 44px; list-style: none; cursor: pointer; border-radius: inherit; }
+.world-clock summary::-webkit-details-marker { display: none; }
+.world-clock summary:focus-visible { outline: 2px solid currentColor; }
+.world-clock time { font: 600 13px/1.2 ui-monospace,monospace; }
+.world-clock summary span, .world-clock-list span { font: 600 12px/1.3 sans-serif; }
+.world-clock summary i { font: normal 14px sans-serif; }
+.world-clock[open] summary i { transform: rotate(180deg); }
+.world-clock-list { border-top: 1px solid #64554224; padding-block: 4px 9px; }
+.world-clock-list > div { padding-block: 5px; }
+.world-clock-list small { display:block; font-size: 10px; opacity: .75; }

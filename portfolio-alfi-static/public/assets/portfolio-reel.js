@@ -259,7 +259,7 @@
     {at: 7.1, bg: paper, transition: true, draw: t => stairSweep(t / .6)},
     {at: 7.97, bg: paper, draw: t => { projects(t); if (t < .62) stairSweep(t / .62, true); }},
     {at: 11.6, bg: paper, draw: t => readout(t, data.projects, tr('PROYEK','PROJECTS'), 'paper')},
-    {at: 13.05, bg: paper, darkPortrait: true, draw: t => readout(t, data.skills, tr('KELOMPOK SKILL','SKILL GROUPS'), 'dark')},
+    {at: 13.05, bg: paper, darkPortrait: true, draw: t => readout(t, data.skills, tr('HARD SKILLS DAN SOFT SKILLS','HARD SKILLS AND SOFT SKILLS'), 'dark')},
     {at: 14.5, bg: paper, draw: t => readout(t, data.experiences, tr('PENGALAMAN','EXPERIENCES'), 'lime')},
   ];
 
